@@ -476,3 +476,9 @@ tests/ningyo/         # 单元测试
 - 挂载层取模型约 2/3 深度（`Emotion Concepts` 论文使用的中后层；Qwen3.5-4B 共 32 层，故取 0-based `layer=21`）。
 - 钳制方式与 `Scaling Monosemanticity` 附录 D.2 一致：仅替换 SAE 重建项 `f_i → multiplier × max_i`，保留重建误差项不变，并在训练语料观测范围附近（±2/5/10×）扫描；`steer.py` 按激活量空间计算增量。
 - 训练采用 TopK、AuxK 与 dead feature 重采样（Gao et al. 2024）；`feature_activations = f_i · ‖W_dec[i]‖` 与 Scaling 论文的 feature activation 定义一致。
+
+---
+
+## 11. 贡献者
+
+代码、脚本与文档由 AkagawaTsurunaki、DeepSeek 与 MiniMax 共同完成。
